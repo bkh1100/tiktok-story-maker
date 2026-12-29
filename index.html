@@ -4,218 +4,190 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>StoryForge - TikTok Story Maker</title>
+<title>StoryForge PRO</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-font-family:Arial,sans-serif;
-background:#090b12;
-color:#f5f5f5;
-min-height:100vh;
-padding:25px 16px;
-}
-.container{max-width:850px;margin:auto}
-header{text-align:center;margin:25px 0 35px}
-.logo{font-size:35px;font-weight:900;letter-spacing:-1px}
+*{box-sizing:border-box}
+body{margin:0;background:#090a12;color:#f5f5fa;font-family:Arial,sans-serif;padding:20px}
+main{max-width:850px;margin:auto}
+header{text-align:center;padding:35px 10px}
+.logo{font-size:36px;font-weight:900;letter-spacing:-2px}
 .logo span{color:#a78bfa}
-.subtitle{color:#9295a5;margin-top:10px;font-size:14px}
-.card{
-background:#141722;
-border:1px solid #292d3d;
-border-radius:18px;
-padding:22px;
-margin-bottom:18px;
-}
-h2{font-size:19px;margin-bottom:17px}
-label{display:block;color:#b8bac8;font-size:13px;margin:16px 0 8px}
-select,input,textarea{
-width:100%;padding:13px;
-background:#0d101a;
-border:1px solid #34394b;
-border-radius:10px;
-color:white;font-size:15px;
-}
-textarea{min-height:105px;resize:vertical}
-button{
-border:0;border-radius:11px;padding:14px 18px;
-font-weight:bold;font-size:14px;cursor:pointer;
-}
-.primary{
-width:100%;margin-top:20px;
-background:linear-gradient(100deg,#8b5cf6,#d946ef);
-color:white;
-}
-.secondary{background:#292d3d;color:white;margin-top:10px}
-.result{
-white-space:pre-wrap;
-line-height:1.7;
-color:#e4e5ed;
-font-size:14px;
-min-height:100px;
-}
-.actions{display:flex;gap:10px;flex-wrap:wrap}
+header p,.muted{color:#999caf;line-height:1.6}
+.card{background:#151725;border:1px solid #292d40;border-radius:17px;padding:20px;margin-bottom:17px}
+h2{font-size:19px;margin:0 0 15px}
+label{display:block;color:#b8bad0;font-size:13px;margin:15px 0 7px}
+input,select,textarea{width:100%;padding:13px;background:#0d0f19;color:white;border:1px solid #34374d;border-radius:10px;font-size:15px}
+textarea{min-height:90px;resize:vertical}
+button{border:0;border-radius:10px;padding:13px 17px;font-weight:bold;cursor:pointer}
+.primary{width:100%;margin-top:20px;background:linear-gradient(100deg,#8b5cf6,#d946ef);color:white}
+.secondary{background:#303349;color:white;margin-top:8px}
+.output{white-space:pre-wrap;line-height:1.75;color:#e5e5ef;font-size:14px}
+.scene{padding:14px;border:1px solid #353950;border-radius:12px;margin:12px 0;background:#10121d}
+.scene h3{color:#c4b5fd;font-size:15px}
+.tag{color:#b6a1ff;font-size:11px;font-weight:bold}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
 .actions button{flex:1}
-.footer{text-align:center;color:#666b7d;font-size:12px;padding:20px}
+footer{text-align:center;color:#6d7083;font-size:12px;padding:25px}
 </style>
 </head>
 <body>
-<div class="container">
-
+<main>
 <header>
-<div class="logo">STORY<span>FORGE</span> ⚡</div>
-<p class="subtitle">Transforme une idée en histoire TikTok captivante.</p>
+<div class="logo">STORY<span>FORGE</span> PRO ⚡</div>
+<p>Ton studio de création de récits TikTok.</p>
+<p class="muted">Imagine. Raconte. Captive.</p>
 </header>
 
-<div class="card">
-<h2>🎬 Créer une histoire</h2>
+<section class="card">
+<h2>🎬 Nouveau projet</h2>
 
-<label>Univers de ton histoire</label>
+<label>Univers</label>
 <select id="universe">
-<option value="mythologie">Mythologie et dieux anciens</option>
-<option value="histoire">Histoire WTF et faits insolites</option>
+<option value="mythologie">Mythologie</option>
+<option value="histoire">Histoire WTF</option>
 <option value="mystere">Mystères inexpliqués</option>
 <option value="legendes">Légendes et créatures</option>
-<option value="horreur">Histoires effrayantes</option>
-<option value="science">Science et découvertes étonnantes</option>
+<option value="horreur">Horreur</option>
+<option value="science">Science étrange</option>
 </select>
 
-<label>Durée souhaitée</label>
+<label>Ton sujet ou ton idée</label>
+<input id="idea" placeholder="Ex : Le dieu grec le plus terrifiant">
+
+<label>Durée</label>
 <select id="duration">
-<option value="30 secondes">30 secondes</option>
-<option value="60 secondes" selected>60 secondes</option>
-<option value="90 secondes">90 secondes</option>
+<option value="30">30 secondes</option>
+<option value="60" selected>60 secondes</option>
+<option value="90">90 secondes</option>
 </select>
 
-<label>Ambiance</label>
-<select id="mood">
-<option value="mystérieuse">Mystérieuse</option>
-<option value="épique">Épique et spectaculaire</option>
-<option value="effrayante">Effrayante</option>
-<option value="humoristique">Humoristique</option>
-<option value="documentaire">Documentaire captivant</option>
+<label>Style de narration</label>
+<select id="style">
+<option value="cinématographique">Cinématographique</option>
+<option value="mystérieux">Mystérieux</option>
+<option value="épique">Épique</option>
+<option value="effrayant">Effrayant</option>
+<option value="documentaire">Documentaire</option>
 </select>
 
-<label>Ton idée (facultatif)</label>
-<input id="idea" placeholder="Ex : Le dieu le plus cruel de l'histoire">
+<button class="primary" onclick="generate()">⚡ CRÉER MON STORYBOARD</button>
+</section>
 
-<button class="primary" onclick="generateStory()">⚡ Générer mon scénario</button>
-</div>
+<section class="card">
+<h2>📖 Ton histoire</h2>
+<div id="story" class="output">Ton récit apparaîtra ici.</div>
+</section>
 
-<div class="card">
-<h2>📝 Ton scénario TikTok</h2>
-<div id="result" class="result">Ton histoire apparaîtra ici. Choisis tes paramètres puis génère ton scénario.</div>
+<section class="card">
+<h2>🎥 Découpage des scènes</h2>
+<div id="scenes" class="output muted">Les scènes apparaîtront ici.</div>
+</section>
+
+<section class="card">
+<h2>🎙️ Préparation de la voix off</h2>
+<div id="voice" class="output muted">La narration apparaîtra ici.</div>
+<button class="secondary" onclick="copyVoice()">📋 Copier la voix off</button>
+</section>
+
+<section class="card">
+<h2>🔊 Direction sonore</h2>
+<div id="sound" class="output muted">Les indications sonores apparaîtront ici.</div>
+</section>
+
+<section class="card">
+<h2>📦 Export du projet</h2>
+<p class="muted">Télécharge ton scénario complet pour le travailler dans CapCut, ElevenLabs ou ton logiciel de montage.</p>
 <div class="actions">
-<button class="secondary" onclick="copyStory()">📋 Copier le texte</button>
-<button class="secondary" onclick="downloadStory()">⬇ Télécharger</button>
+<button class="secondary" onclick="copyAll()">Copier le projet</button>
+<button class="secondary" onclick="download()">Télécharger .txt</button>
 </div>
-</div>
+</section>
 
-<div class="card">
-<h2>🎙️ Conseils pour le montage</h2>
-<p class="subtitle">
-• Voix off : raconte avec une voix expressive.<br><br>
-• Images : utilise des plans qui changent régulièrement.<br><br>
-• Sous-titres : mets en évidence les mots importants.<br><br>
-• Musique : choisis une ambiance adaptée au récit.<br><br>
-• Accroche : capte l'attention dès les premières secondes.
-</p>
-</div>
-
-<div class="footer">STORYFORGE · Création de contenu TikTok</div>
-</div>
+<footer>STORYFORGE PRO · Open Source · Version 2.0</footer>
+</main>
 
 <script>
-const stories = {
-mythologie: [
-{
-title:"Le dieu qui dévorait ses propres enfants",
-hook:"Imagine un dieu tellement terrifié par l'avenir qu'il décide de dévorer ses propres enfants.",
-body:"Dans la mythologie grecque, Cronos apprend qu'un de ses enfants finira par le renverser. Pour empêcher cette prophétie, il avale chacun de ses nouveau-nés. Mais Rhéa parvient à sauver Zeus en cachant le bébé et en donnant une pierre enveloppée dans un tissu à Cronos. Zeus grandira et finira par affronter son père."
-},
-{
-title:"Le supplice de Sisyphe",
-hook:"Imagine être condamné à refaire exactement la même chose pour l'éternité.",
-body:"Sisyphe, roi rusé de la mythologie grecque, défie les dieux. Pour le punir, ils lui imposent une tâche absurde : pousser un énorme rocher jusqu'au sommet d'une montagne. Mais chaque fois qu'il approche du sommet, le rocher retombe. Et il doit recommencer, encore et encore."
-}
+const library={
+mythologie:[
+["Cronos et ses enfants","Un dieu a dévoré ses propres enfants pour empêcher une prophétie de se réaliser.","Dans la mythologie grecque, Cronos apprend qu'un de ses enfants le renversera. Terrifié, il avale chacun de ses nouveau-nés. Mais Rhéa sauve Zeus en le cachant et en trompant son mari avec une pierre enveloppée dans un tissu. Devenu adulte, Zeus affrontera Cronos et bouleversera le règne des Titans."],
+["Le supplice de Sisyphe","Un homme a été condamné à pousser un rocher pour l'éternité.","Sisyphe défie les dieux et reçoit une punition terrible. Il doit pousser un énorme rocher jusqu'au sommet d'une montagne. Mais chaque fois qu'il approche du sommet, la pierre retombe. Il doit alors recommencer, sans jamais pouvoir terminer son travail."]
 ],
 histoire:[
-{
-title:"La guerre déclenchée par un seau",
-hook:"Tu savais qu'un simple seau a inspiré une guerre entre deux villes italiennes ?",
-body:"Au Moyen Âge, les villes de Bologne et de Modène sont rivales. En 1325, des soldats de Modène s'emparent d'un seau dans la ville ennemie. Cet épisode devient un symbole de leur rivalité et sera immortalisé dans la poésie. Mais attention : la guerre entre les deux villes avait des causes bien plus profondes que ce fameux seau."
-},
-{
-title:"L'homme qui a survécu à deux bombes atomiques",
-hook:"Imagine survivre à une explosion nucléaire... puis en affronter une deuxième.",
-body:"Tsutomu Yamaguchi se trouve à Hiroshima en août 1945 lorsqu'une bombe atomique frappe la ville. Blessé, il retourne ensuite dans sa ville natale, Nagasaki. Trois jours plus tard, une seconde bombe frappe cette ville. Il survit aux deux catastrophes et son histoire est devenue l'un des témoignages les plus extraordinaires de cette époque."
-}
+["La guerre du seau","Un simple seau est devenu le symbole d'une rivalité entre deux villes italiennes.","En 1325, Modène et Bologne s'affrontent dans un conflit bien plus ancien qu'une simple histoire de seau. Un seau aurait été emporté comme trophée par les Modénais après un affrontement. Cet objet est devenu célèbre grâce à la poésie italienne. Mais la véritable cause du conflit était politique et territoriale."],
+["Le survivant de deux bombes","Un homme a survécu aux bombardements atomiques d'Hiroshima et de Nagasaki.","Tsutomu Yamaguchi se trouve à Hiroshima en août 1945 lorsqu'une bombe atomique frappe la ville. Il survit et retourne à Nagasaki. Trois jours plus tard, une seconde bombe frappe cette ville. Il survivra également à cette catastrophe. Son témoignage est devenu un symbole de mémoire."]
 ],
 mystere:[
-{
-title:"Le signal Wow!",
-hook:"En 1977, un signal venu de l'espace a intrigué les astronomes.",
-body:"Un radiotélescope capte un signal inhabituel pendant une courte période. Un astronome remarque les données et écrit « Wow! » sur la feuille. Depuis, ce signal est devenu célèbre. Son origine exacte reste inconnue, mais aucune preuve ne permet d'affirmer qu'il venait d'une civilisation extraterrestre."
-}
+["Le signal Wow!","Un signal radio mystérieux venu de l'espace a intrigué les astronomes.","En 1977, un radiotélescope détecte un signal radio inhabituel. L'astronome Jerry Ehman remarque les données et écrit simplement Wow! sur la feuille. Le signal ne sera jamais confirmé à nouveau. Son origine reste débattue, mais aucune preuve ne démontre une origine extraterrestre."]
 ],
 legendes:[
-{
-title:"Le Kraken, monstre des profondeurs",
-hook:"Imagine naviguer en pleine mer et voir une créature géante surgir sous ton bateau.",
-body:"Dans les légendes scandinaves, le Kraken est décrit comme un monstre marin gigantesque capable de menacer les navires. Des récits de marins ont contribué à nourrir cette légende. Certains pensent que des observations de calmars géants ont pu inspirer ces histoires."
-}
+["Le Kraken","Les marins racontaient avoir aperçu un monstre gigantesque dans les profondeurs.","Dans les légendes scandinaves, le Kraken est une créature marine gigantesque. Certains récits racontent qu'il pouvait menacer des navires entiers. Des observations de calmars géants ont peut-être contribué à nourrir cette légende. Aujourd'hui, le Kraken reste l'un des monstres marins les plus célèbres."]
 ],
 horreur:[
-{
-title:"La maison qui ne devait jamais être ouverte",
-hook:"Une porte fermée depuis des décennies. Et personne ne sait pourquoi.",
-body:"Dans une vieille demeure abandonnée, une porte reste condamnée. Les habitants racontent qu'ils entendent parfois des bruits derrière. Un soir, quelqu'un décide enfin de découvrir ce qui se cache de l'autre côté. Mais pour cette histoire, la véritable horreur commence au moment où la poignée tourne."
-}
+["La porte interdite","Une vieille porte condamnée cache un secret inquiétant.","Dans une vieille demeure abandonnée, une porte reste fermée depuis des décennies. Les visiteurs racontent entendre des bruits derrière elle. Un soir, quelqu'un décide de tourner la poignée. Mais cette histoire est une fiction : personne ne sait réellement ce qui pourrait se trouver derrière cette porte."]
 ],
 science:[
-{
-title:"Le champignon qui contrôle les fourmis",
-hook:"Il existe un champignon capable de modifier le comportement d'une fourmi.",
-body:"Certains champignons du genre Ophiocordyceps infectent des fourmis et influencent leur comportement. L'insecte finit par s'accrocher à un endroit favorable au développement du champignon. Celui-ci produit ensuite une structure qui libère des spores. Un phénomène réel qui semble tout droit sorti d'un film de science-fiction."
-}
+["Le champignon manipulateur","Un champignon peut modifier le comportement de certaines fourmis.","Des champignons du genre Ophiocordyceps infectent certaines fourmis et influencent leur comportement. L'insecte finit par s'accrocher à un endroit favorable au développement du champignon. Celui-ci produit ensuite une structure qui libère ses spores. Un phénomène biologique bien réel."]
 ]
 };
 
-let currentStory="";
+let project="";
 
-function generateStory(){
+function generate(){
 const universe=document.getElementById("universe").value;
-const duration=document.getElementById("duration").value;
-const mood=document.getElementById("mood").value;
 const idea=document.getElementById("idea").value.trim();
-const list=stories[universe];
-const story=list[Math.floor(Math.random()*list.length)];
-
-currentStory=
-"🎬 "+(idea || story.title)+"\n\n"+
-"🎙️ ACCROCHE\n"+story.hook+"\n\n"+
-"📖 RÉCIT\n"+story.body+"\n\n"+
-"🔥 CONCLUSION\n"+ "Et toi, qu'en penses-tu ? Raconte-moi ton avis en commentaire !"+
-"\n\nDurée visée : "+duration+
-"\nAmbiance : "+mood+
-"\n\nNote : vérifie les faits historiques avant publication.";
-
-document.getElementById("result").textContent=currentStory;
+const duration=Number(document.getElementById("duration").value);
+const style=document.getElementById("style").value;
+const choices=library[universe];
+const item=choices[Math.floor(Math.random()*choices.length)];
+const title=idea||item[0];
+const hook=item[1];
+const body=item[2];
+const words=body.split(" ");
+const midpoint=Math.ceil(words.length/3);
+const sections=[
+words.slice(0,midpoint).join(" "),
+words.slice(midpoint,midpoint*2).join(" "),
+words.slice(midpoint*2).join(" ")
+];
+const scenes=[
+["ACCROCHE",hook,"Gros plan cinématographique sur le sujet, mouvement de caméra rapide."],
+["LE CONTEXTE",sections[0],"Plan large, décor historique ou mythologique détaillé."],
+["LE DÉVELOPPEMENT",sections[1],"Plans rapprochés, images dynamiques illustrant le récit."],
+["LA RÉVÉLATION",sections[2],"Montée dramatique, éclairage contrasté, zoom lent."],
+["LA CONCLUSION","Et toi, qu'en penses-tu ? Donne ton avis en commentaire !","Image finale marquante avec fondu au noir."]
+];
+let sceneHTML="";
+let sceneText="";
+scenes.forEach((s,i)=>{
+sceneHTML+=`<div class="scene"><span class="tag">SCÈNE ${i+1}</span><h3>${s[0]}</h3><p>${s[1]}</p><p class="muted">🎨 Visuel : ${s[2]}</p></div>`;
+sceneText+="SCÈNE "+(i+1)+" - "+s[0]+"\n"+s[1]+"\nVISUEL : "+s[2]+"\n\n";
+});
+const narration=hook+" "+body+" Et toi, qu'en penses-tu ? Donne ton avis en commentaire !";
+const sound="ACCROCHE : impact sonore puissant.\nCONTEXTE : musique atmosphérique discrète.\nDÉVELOPPEMENT : montée progressive de la tension.\nRÉVÉLATION : impact grave et pause dramatique.\nCONCLUSION : musique qui s'arrête pour laisser place à la question.";
+const script="STORYFORGE PRO\n"+title+"\nDurée visée : "+duration+" secondes\nStyle : "+style+"\n\nACCROCHE\n"+hook+"\n\nRÉCIT\n"+body+"\n\nVOIX OFF\n"+narration+"\n\nSTORYBOARD\n"+sceneText+"\nDIRECTION SONORE\n"+sound+"\n\nÀ vérifier : faits, dates et sources avant publication.";
+document.getElementById("story").textContent=title+"\n\n"+hook+"\n\n"+body;
+document.getElementById("scenes").innerHTML=sceneHTML;
+document.getElementById("voice").textContent=narration;
+document.getElementById("sound").textContent=sound;
+project=script;
 }
 
-function copyStory(){
-if(!currentStory){alert("Génère d'abord une histoire.");return;}
-if(navigator.clipboard){
-navigator.clipboard.writeText(currentStory).then(()=>alert("Texte copié !")).catch(()=>alert("Copie non disponible."));
-}else{alert("Copie non disponible dans ce navigateur.");}
+function copyVoice(){
+const value=document.getElementById("voice").textContent;
+if(value==="La narration apparaîtra ici.")return alert("Crée d'abord une histoire.");
+navigator.clipboard.writeText(value).then(()=>alert("Voix off copiée !")).catch(()=>alert("Copie indisponible."));
 }
-
-function downloadStory(){
-if(!currentStory){alert("Génère d'abord une histoire.");return;}
-const blob=new Blob([currentStory],{type:"text/plain;charset=utf-8"});
+function copyAll(){
+if(!project)return alert("Crée d'abord un projet.");
+navigator.clipboard.writeText(project).then(()=>alert("Projet copié !")).catch(()=>alert("Copie indisponible."));
+}
+function download(){
+if(!project)return alert("Crée d'abord un projet.");
+const blob=new Blob([project],{type:"text/plain;charset=utf-8"});
 const url=URL.createObjectURL(blob);
 const a=document.createElement("a");
 a.href=url;
-a.download="mon-scenario-tiktok.txt";
+a.download="storyforge-projet.txt";
 a.click();
 URL.revokeObjectURL(url);
 }
