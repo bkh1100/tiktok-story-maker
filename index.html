@@ -1,45 +1,224 @@
+
 <!DOCTYPE html>
-
 <html lang="fr">
-
 <head>
-
 <meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>TikTok Story Maker</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StoryForge - TikTok Story Maker</title>
 <style>
-
-*{box-sizing:border-box}
-
+*{box-sizing:border-box;margin:0;padding:0}
 body{
-
-margin:0;padding:24px;
-
-background:#10121b;color:white;
-
 font-family:Arial,sans-serif;
-
+background:#090b12;
+color:#f5f5f5;
+min-height:100vh;
+padding:25px 16px;
 }
-
-main{max-width:650px;margin:auto}
-
-h1{color:#ff805e}
-
-p{color:#c6c8d2;line-height:1.6}
-
+.container{max-width:850px;margin:auto}
+header{text-align:center;margin:25px 0 35px}
+.logo{font-size:35px;font-weight:900;letter-spacing:-1px}
+.logo span{color:#a78bfa}
+.subtitle{color:#9295a5;margin-top:10px;font-size:14px}
 .card{
+background:#141722;
+border:1px solid #292d3d;
+border-radius:18px;
+padding:22px;
+margin-bottom:18px;
+}
+h2{font-size:19px;margin-bottom:17px}
+label{display:block;color:#b8bac8;font-size:13px;margin:16px 0 8px}
+select,input,textarea{
+width:100%;padding:13px;
+background:#0d101a;
+border:1px solid #34394b;
+border-radius:10px;
+color:white;font-size:15px;
+}
+textarea{min-height:105px;resize:vertical}
+button{
+border:0;border-radius:11px;padding:14px 18px;
+font-weight:bold;font-size:14px;cursor:pointer;
+}
+.primary{
+width:100%;margin-top:20px;
+background:linear-gradient(100deg,#8b5cf6,#d946ef);
+color:white;
+}
+.secondary{background:#292d3d;color:white;margin-top:10px}
+.result{
+white-space:pre-wrap;
+line-height:1.7;
+color:#e4e5ed;
+font-size:14px;
+min-height:100px;
+}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.actions button{flex:1}
+.footer{text-align:center;color:#666b7d;font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<div class="container">
 
-background:#202333;padding:20px;
+<header>
+<div class="logo">STORY<span>FORGE</span> ⚡</div>
+<p class="subtitle">Transforme une idée en histoire TikTok captivante.</p>
+</header>
 
-border-radius:16px;margin:18px 0;
+<div class="card">
+<h2>🎬 Créer une histoire</h2>
 
+<label>Univers de ton histoire</label>
+<select id="universe">
+<option value="mythologie">Mythologie et dieux anciens</option>
+<option value="histoire">Histoire WTF et faits insolites</option>
+<option value="mystere">Mystères inexpliqués</option>
+<option value="legendes">Légendes et créatures</option>
+<option value="horreur">Histoires effrayantes</option>
+<option value="science">Science et découvertes étonnantes</option>
+</select>
+
+<label>Durée souhaitée</label>
+<select id="duration">
+<option value="30 secondes">30 secondes</option>
+<option value="60 secondes" selected>60 secondes</option>
+<option value="90 secondes">90 secondes</option>
+</select>
+
+<label>Ambiance</label>
+<select id="mood">
+<option value="mystérieuse">Mystérieuse</option>
+<option value="épique">Épique et spectaculaire</option>
+<option value="effrayante">Effrayante</option>
+<option value="humoristique">Humoristique</option>
+<option value="documentaire">Documentaire captivant</option>
+</select>
+
+<label>Ton idée (facultatif)</label>
+<input id="idea" placeholder="Ex : Le dieu le plus cruel de l'histoire">
+
+<button class="primary" onclick="generateStory()">⚡ Générer mon scénario</button>
+</div>
+
+<div class="card">
+<h2>📝 Ton scénario TikTok</h2>
+<div id="result" class="result">Ton histoire apparaîtra ici. Choisis tes paramètres puis génère ton scénario.</div>
+<div class="actions">
+<button class="secondary" onclick="copyStory()">📋 Copier le texte</button>
+<button class="secondary" onclick="downloadStory()">⬇ Télécharger</button>
+</div>
+</div>
+
+<div class="card">
+<h2>🎙️ Conseils pour le montage</h2>
+<p class="subtitle">
+• Voix off : raconte avec une voix expressive.<br><br>
+• Images : utilise des plans qui changent régulièrement.<br><br>
+• Sous-titres : mets en évidence les mots importants.<br><br>
+• Musique : choisis une ambiance adaptée au récit.<br><br>
+• Accroche : capte l'attention dès les premières secondes.
+</p>
+</div>
+
+<div class="footer">STORYFORGE · Création de contenu TikTok</div>
+</div>
+
+<script>
+const stories = {
+mythologie: [
+{
+title:"Le dieu qui dévorait ses propres enfants",
+hook:"Imagine un dieu tellement terrifié par l'avenir qu'il décide de dévorer ses propres enfants.",
+body:"Dans la mythologie grecque, Cronos apprend qu'un de ses enfants finira par le renverser. Pour empêcher cette prophétie, il avale chacun de ses nouveau-nés. Mais Rhéa parvient à sauver Zeus en cachant le bébé et en donnant une pierre enveloppée dans un tissu à Cronos. Zeus grandira et finira par affronter son père."
+},
+{
+title:"Le supplice de Sisyphe",
+hook:"Imagine être condamné à refaire exactement la même chose pour l'éternité.",
+body:"Sisyphe, roi rusé de la mythologie grecque, défie les dieux. Pour le punir, ils lui imposent une tâche absurde : pousser un énorme rocher jusqu'au sommet d'une montagne. Mais chaque fois qu'il approche du sommet, le rocher retombe. Et il doit recommencer, encore et encore."
+}
+],
+histoire:[
+{
+title:"La guerre déclenchée par un seau",
+hook:"Tu savais qu'un simple seau a inspiré une guerre entre deux villes italiennes ?",
+body:"Au Moyen Âge, les villes de Bologne et de Modène sont rivales. En 1325, des soldats de Modène s'emparent d'un seau dans la ville ennemie. Cet épisode devient un symbole de leur rivalité et sera immortalisé dans la poésie. Mais attention : la guerre entre les deux villes avait des causes bien plus profondes que ce fameux seau."
+},
+{
+title:"L'homme qui a survécu à deux bombes atomiques",
+hook:"Imagine survivre à une explosion nucléaire... puis en affronter une deuxième.",
+body:"Tsutomu Yamaguchi se trouve à Hiroshima en août 1945 lorsqu'une bombe atomique frappe la ville. Blessé, il retourne ensuite dans sa ville natale, Nagasaki. Trois jours plus tard, une seconde bombe frappe cette ville. Il survit aux deux catastrophes et son histoire est devenue l'un des témoignages les plus extraordinaires de cette époque."
+}
+],
+mystere:[
+{
+title:"Le signal Wow!",
+hook:"En 1977, un signal venu de l'espace a intrigué les astronomes.",
+body:"Un radiotélescope capte un signal inhabituel pendant une courte période. Un astronome remarque les données et écrit « Wow! » sur la feuille. Depuis, ce signal est devenu célèbre. Son origine exacte reste inconnue, mais aucune preuve ne permet d'affirmer qu'il venait d'une civilisation extraterrestre."
+}
+],
+legendes:[
+{
+title:"Le Kraken, monstre des profondeurs",
+hook:"Imagine naviguer en pleine mer et voir une créature géante surgir sous ton bateau.",
+body:"Dans les légendes scandinaves, le Kraken est décrit comme un monstre marin gigantesque capable de menacer les navires. Des récits de marins ont contribué à nourrir cette légende. Certains pensent que des observations de calmars géants ont pu inspirer ces histoires."
+}
+],
+horreur:[
+{
+title:"La maison qui ne devait jamais être ouverte",
+hook:"Une porte fermée depuis des décennies. Et personne ne sait pourquoi.",
+body:"Dans une vieille demeure abandonnée, une porte reste condamnée. Les habitants racontent qu'ils entendent parfois des bruits derrière. Un soir, quelqu'un décide enfin de découvrir ce qui se cache de l'autre côté. Mais pour cette histoire, la véritable horreur commence au moment où la poignée tourne."
+}
+],
+science:[
+{
+title:"Le champignon qui contrôle les fourmis",
+hook:"Il existe un champignon capable de modifier le comportement d'une fourmi.",
+body:"Certains champignons du genre Ophiocordyceps infectent des fourmis et influencent leur comportement. L'insecte finit par s'accrocher à un endroit favorable au développement du champignon. Celui-ci produit ensuite une structure qui libère des spores. Un phénomène réel qui semble tout droit sorti d'un film de science-fiction."
+}
+]
+};
+
+let currentStory="";
+
+function generateStory(){
+const universe=document.getElementById("universe").value;
+const duration=document.getElementById("duration").value;
+const mood=document.getElementById("mood").value;
+const idea=document.getElementById("idea").value.trim();
+const list=stories[universe];
+const story=list[Math.floor(Math.random()*list.length)];
+
+currentStory=
+"🎬 "+(idea || story.title)+"\n\n"+
+"🎙️ ACCROCHE\n"+story.hook+"\n\n"+
+"📖 RÉCIT\n"+story.body+"\n\n"+
+"🔥 CONCLUSION\n"+ "Et toi, qu'en penses-tu ? Raconte-moi ton avis en commentaire !"+
+"\n\nDurée visée : "+duration+
+"\nAmbiance : "+mood+
+"\n\nNote : vérifie les faits historiques avant publication.";
+
+document.getElementById("result").textContent=currentStory;
 }
 
-select,button{
+function copyStory(){
+if(!currentStory){alert("Génère d'abord une histoire.");return;}
+if(navigator.clipboard){
+navigator.clipboard.writeText(currentStory).then(()=>alert("Texte copié !")).catch(()=>alert("Copie non disponible."));
+}else{alert("Copie non disponible dans ce navigateur.");}
+}
 
-width:100%;padding:14px;
-
-margin-top:12px;border-radius
+function downloadStory(){
+if(!currentStory){alert("Génère d'abord une histoire.");return;}
+const blob=new Blob([currentStory],{type:"text/plain;charset=utf-8"});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;
+a.download="mon-scenario-tiktok.txt";
+a.click();
+URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
